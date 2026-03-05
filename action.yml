@@ -1,0 +1,29 @@
+name: "Orpheus Polish Pass"
+description: "Final refactor/doc/narrative polish pass for merge-ready PRs."
+inputs:
+  mode:
+    description: "audit | suggest | apply (optional override)"
+    required: false
+  plan-path:
+    description: "Path to semantic plan JSON file generated earlier in workflow"
+    required: false
+  apply-writes:
+    description: "Set true to permit file writes in apply mode"
+    required: false
+    default: "false"
+runs:
+  using: "composite"
+  steps:
+    - uses: oven-sh/setup-bun@v2
+      with:
+        bun-version: "1.3.9"
+    - shell: bash
+      working-directory: ${{ github.action_path }}
+      run: bun install --frozen-lockfile || bun install
+    - shell: bash
+      working-directory: ${{ github.action_path }}
+      env:
+        ORPHEUS_MODE: ${{ inputs.mode }}
+        ORPHEUS_PLAN_PATH: ${{ inputs.plan-path }}
+        ORPHEUS_APPLY_WRITES: ${{ inputs.apply-writes }}
+      run: bun run src/github-action.ts

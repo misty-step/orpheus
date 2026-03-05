@@ -1,0 +1,19 @@
+{
+  "name": "orpheus",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Orpheus: autonomous PR polish and finalization engine",
+  "type": "module",
+  "scripts": {
+    "run": "bun run src/cli.ts run",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9",
+    "zod": "^3.24.2"
+  }
+}

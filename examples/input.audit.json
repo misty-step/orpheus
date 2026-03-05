@@ -1,0 +1,36 @@
+{
+  "runKey": {
+    "repo": "acme/orpheus-target",
+    "prNumber": 42,
+    "headSha": "abc123def456"
+  },
+  "mode": "audit",
+  "gates": {
+    "handoffReady": true,
+    "deterministicChecksGreen": true,
+    "reviewConversationsResolved": true,
+    "noBlockingFindings": true,
+    "intentContractLinked": true
+  },
+  "safety": {
+    "priorPolishCommitsForHead": 0,
+    "changedFilesCount": 4,
+    "estimatedChangedLines": 120,
+    "forbiddenPathsTouched": false,
+    "ambiguousIntent": false,
+    "potentiallySemanticRefactor": false
+  },
+  "semanticPlan": {
+    "plan": {
+      "summary": "Tighten naming and docs references without behavior changes.",
+      "risk": "low",
+      "confidence": 0.88,
+      "structuralEdits": [],
+      "documentationEdits": [],
+      "narrativeNotes": [
+        "No acceptance criteria drift detected."
+      ],
+      "uncertainties": []
+    }
+  }
+}

@@ -1,0 +1,30 @@
+name: Orpheus Polish
+
+on:
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+
+jobs:
+  polish:
+    if: |
+      github.event_name == 'workflow_dispatch' ||
+      contains(github.event.comment.body || '', '/orpheus') ||
+      contains(github.event.comment.body || '', '/hephaestus')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          mode: suggest
+          apply-writes: "false"
+        env:
+          ORPHEUS_HANDOFF_READY: "true"
+          ORPHEUS_DETERMINISTIC_GREEN: "true"
+          ORPHEUS_REVIEW_RESOLVED: "true"
+          ORPHEUS_NO_BLOCKING_FINDINGS: "true"
+          ORPHEUS_INTENT_LINKED: "true"

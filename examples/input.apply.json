@@ -1,0 +1,44 @@
+{
+  "runKey": {
+    "repo": "acme/orpheus-target",
+    "prNumber": 43,
+    "headSha": "ffeeddccbbaa"
+  },
+  "mode": "apply",
+  "gates": {
+    "handoffReady": true,
+    "deterministicChecksGreen": true,
+    "reviewConversationsResolved": true,
+    "noBlockingFindings": true,
+    "intentContractLinked": true
+  },
+  "safety": {
+    "priorPolishCommitsForHead": 0,
+    "changedFilesCount": 1,
+    "estimatedChangedLines": 12,
+    "forbiddenPathsTouched": false,
+    "ambiguousIntent": false,
+    "potentiallySemanticRefactor": false
+  },
+  "semanticPlan": {
+    "plan": {
+      "summary": "Perform one safe wording cleanup in README.",
+      "risk": "low",
+      "confidence": 0.92,
+      "structuralEdits": [],
+      "documentationEdits": [
+        {
+          "kind": "replace_text",
+          "filePath": "README.md",
+          "search": "TODO polish me.",
+          "replace": "Polished by Orpheus MVP.",
+          "required": true
+        }
+      ],
+      "narrativeNotes": [
+        "Safe text-only edit."
+      ],
+      "uncertainties": []
+    }
+  }
+}
